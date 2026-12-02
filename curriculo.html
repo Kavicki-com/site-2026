@@ -242,11 +242,12 @@
         @keyframes slide { to { transform: translateX(-50%); } }
         .clients-label { margin-top: 56px; color: var(--ink-2); }
 
-        .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); }
-        .work-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--paper-2); }
-        .work-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transform: scale(1.02); transition: filter .6s var(--ease), transform .9s var(--ease); }
-        .work:hover .work-img img { filter: none; transform: scale(1.07); }
-        .work h4 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; margin-top: 12px; transition: font-weight .5s var(--ease); }
+        .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .work-img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; background: var(--paper-2); }
+        .work-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); transform: none; transition: filter .6s var(--ease), transform .9s var(--ease); }
+        .work:hover .work-img img { filter: none; }
+        .work figcaption { padding: 12px 14px 0 0; }
+        .work h4 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; transition: font-weight .5s var(--ease); }
         .work:hover h4 { font-weight: 800; }
         .work figcaption span { color: var(--ink-2); }
         @media (max-width: 860px) { .works { grid-template-columns: repeat(2, 1fr); } }
