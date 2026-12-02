@@ -234,7 +234,7 @@
         .clients-label { margin-top: 56px; color: var(--ink-2); }
 
         /* contato */
-        .contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+        .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
         .contact h2 { margin-bottom: 28px; }
         .contact p.lead { color: rgba(243, 240, 231, .7); font-size: 19px; max-width: 520px; margin-bottom: 36px; }
         .mail {
@@ -242,7 +242,9 @@
             border-bottom: 2px solid var(--accent); padding-bottom: 6px; transition: font-weight .5s var(--ease), color .35s var(--ease);
         }
         .mail:hover { font-weight: 800; color: #b368f5; }
-        .contact .portrait { aspect-ratio: 4 / 5; }
+        #contato { overflow: hidden; }
+        .contact .portrait.bleed { aspect-ratio: 4 / 5; margin-left: calc(var(--gutter) * -1 - 16%); border-radius: 0 6px 6px 0; }
+        .contact .portrait.bleed img { object-position: 60% center; }
 
         footer { background: var(--night); color: rgba(243, 240, 231, .55); padding: 22px var(--gutter) 60px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         footer a { text-decoration: none; }
@@ -261,6 +263,7 @@
             .hero-meta { display: none; }
             .nav .pill.links a:not(.on):nth-child(n+3) { display: none; }
             .about .portrait { max-width: 420px; }
+            .contact .portrait.bleed { order: 2; margin-left: calc(var(--gutter) * -1 - 10%); max-width: 80%; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -509,6 +512,9 @@
             <div class="wrap">
                 <div class="eyebrow mono rv"><span>06</span><span class="pt">Contato</span><span class="en">Contact</span></div>
                 <div class="contact">
+                    <figure class="portrait bleed rv" style="--i:2">
+                        <img src="assets/jorge/smile-bw.jpg" alt="Retrato de Jorge Kavicki sorrindo, de terno claro" loading="lazy">
+                    </figure>
                     <div>
                         <h2 class="rv"><span class="pt">Vamos conversar<em>.</em></span><span class="en">Let's talk<em>.</em></span></h2>
                         <p class="lead rv">
@@ -517,9 +523,6 @@
                         </p>
                         <a class="mail rv" href="mailto:jorge@kavicki.com">jorge@kavicki.com</a>
                     </div>
-                    <figure class="portrait rv" style="--i:2">
-                        <img src="assets/jorge/smile.jpg" alt="Retrato de Jorge Kavicki sorrindo, de terno claro" loading="lazy">
-                    </figure>
                 </div>
             </div>
         </section>
