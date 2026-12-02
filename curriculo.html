@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-lang="pt">
 
 <head>
     <meta charset="UTF-8">
@@ -11,12 +11,8 @@
 
     <script>
         (function () {
-            var theme = 'dark', lang = 'pt';
-            try {
-                theme = localStorage.getItem('theme') || 'dark';
-                lang = localStorage.getItem('language') || 'pt';
-            } catch (e) { }
-            document.documentElement.setAttribute('data-theme', theme);
+            var lang = 'pt';
+            try { lang = localStorage.getItem('language') || 'pt'; } catch (e) { }
             document.documentElement.setAttribute('data-lang', lang);
             document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
         })();
@@ -25,214 +21,354 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
     <style>
         :root {
-            --bg-main: #0a0a0a;
-            --bg-card: #141414;
+            --paper: #f3f0e7;
+            --paper-2: #e8e3d6;
+            --ink: #121212;
+            --ink-2: #55524b;
+            --night: #121212;
+            --night-2: #1c1c1f;
             --accent: #8A2BE2;
-            --accent-light: #b368f5;
-            --text-main: #ffffff;
-            --text-muted: #9ca3af;
-            --border-light: rgba(255, 255, 255, 0.08);
-            --font-body: 'Manrope', sans-serif;
-            --font-display: 'Playfair Display', serif;
-        }
-
-        [data-theme="light"] {
-            --bg-main: #ffffff;
-            --bg-card: #fafafa;
-            --accent: #5404A9;
-            --text-main: #1a1a1a;
-            --text-muted: #6b7280;
-            --border-light: rgba(0, 0, 0, 0.1);
+            --accent-ink: #5404A9;
+            --line-dark: rgba(255, 255, 255, .14);
+            --line-light: rgba(18, 18, 18, .14);
+            --display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+            --condensed: 'Anton', 'Arial Narrow', Impact, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+            --ease: cubic-bezier(.7, 0, .2, 1);
+            --gutter: clamp(20px, 4vw, 56px);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: auto; }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
         body {
-            background: var(--bg-main);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            line-height: 1.65;
+            background: var(--night);
+            color: var(--paper);
+            font-family: var(--display);
+            font-size: 17px;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        /* Idioma: mostra só o texto do idioma ativo */
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        /* idioma */
         [data-lang="pt"] .en, [data-lang="en"] .pt { display: none !important; }
 
-        .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+        .mono {
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+            text-transform: uppercase;
+        }
 
-        .topbar {
-            position: sticky; top: 0; z-index: 10;
-            background: color-mix(in srgb, var(--bg-main) 88%, transparent);
+        .skip {
+            position: absolute; left: -999px; top: 8px; background: var(--paper); color: var(--ink);
+            padding: 8px 14px; border-radius: 999px; z-index: 100; font-size: 14px;
+        }
+        .skip:focus { left: 8px; }
+
+        /* ---------- navegação ---------- */
+        .nav {
+            position: fixed; z-index: 50; top: 16px; left: var(--gutter); right: var(--gutter);
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            pointer-events: none;
+        }
+        .pill {
+            pointer-events: auto;
+            display: flex; align-items: center; gap: 2px;
+            background: rgba(243, 240, 231, .92); color: var(--ink);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-light);
+            border: 1px solid rgba(18, 18, 18, .1);
+            border-radius: 999px; padding: 5px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
         }
-        .topbar .wrap {
-            display: flex; align-items: center; justify-content: space-between;
-            height: 64px; gap: 16px;
+        .pill a, .pill button {
+            font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+            color: inherit; text-decoration: none; background: transparent; border: 0;
+            padding: 10px 14px; border-radius: 999px; cursor: pointer;
+            transition: background .35s var(--ease), color .35s var(--ease);
         }
-        .topbar a.back {
-            color: var(--text-muted); text-decoration: none; font-size: 14px;
-        }
-        .topbar a.back:hover { color: var(--accent-light); }
-        .actions { display: flex; gap: 8px; }
-        .btn {
-            font: inherit; font-size: 13px; font-weight: 600;
-            color: var(--text-main); background: transparent;
-            border: 1px solid var(--border-light); border-radius: 999px;
-            padding: 8px 16px; cursor: pointer; text-decoration: none;
-            transition: border-color .2s, color .2s;
-        }
-        .btn:hover { border-color: var(--accent-light); color: var(--accent-light); }
-        .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .btn.primary:hover { color: #fff; opacity: .9; }
+        .pill a:hover, .pill button:hover { background: rgba(18, 18, 18, .08); }
+        .pill a.on { background: var(--accent); color: #fff; }
+        .brand { font: 800 15px/1 var(--display); letter-spacing: -.02em; padding: 10px 16px; text-transform: none !important; }
+        .brand span { font-weight: 300; }
 
-        .hero { padding: 72px 0 40px; }
+        /* ---------- progresso ---------- */
+        .progress {
+            position: fixed; right: var(--gutter); bottom: 18px; z-index: 40;
+            color: var(--paper); mix-blend-mode: difference; pointer-events: none;
+        }
+
+        /* ---------- abertura ---------- */
+        .hero {
+            position: relative; min-height: 100svh; background: var(--night); color: var(--paper);
+            display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+            padding: 110px var(--gutter) 36px;
+        }
+        .strip {
+            position: absolute; left: 0; right: 0; top: 50%; height: clamp(180px, 34vh, 360px);
+            transform: translateY(-58%); overflow: hidden; opacity: .5;
+        }
+        .strip img {
+            width: 100%; height: 130%; object-fit: cover; object-position: center 40%;
+            will-change: transform;
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg, rgba(18, 18, 18, .55) 0%, rgba(18, 18, 18, 0) 30%, rgba(18, 18, 18, 0) 55%, rgba(18, 18, 18, .85) 100%);
+        }
+        .hero > * { position: relative; z-index: 2; }
+        .strip { z-index: 1 !important; position: absolute !important; }
+
+        .hero h1 {
+            font-family: var(--condensed); font-weight: 400; text-transform: uppercase;
+            font-size: clamp(88px, 19vw, 300px); line-height: .84; letter-spacing: -.005em;
+            margin-bottom: 28px;
+        }
+        .hero h1 .row { display: block; overflow: hidden; padding-top: .04em; }
+        .hero h1 .ch {
+            display: inline-block; transform: translateY(105%);
+            animation: rise .9s var(--ease) forwards;
+            animation-delay: calc(.2s + var(--i) * .055s);
+        }
+        @keyframes rise { to { transform: translateY(0); } }
+
+        .hero-foot {
+            display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+            border-top: 1px solid var(--line-dark); padding-top: 18px;
+        }
+        .tagline {
+            font-size: clamp(22px, 2.6vw, 34px); font-weight: 300; line-height: 1.15; letter-spacing: -.02em;
+            opacity: 0; animation: fade .8s var(--ease) 1s forwards;
+        }
+        .tagline b { font-weight: 800; }
+        .hero-meta { display: flex; gap: 28px; color: rgba(243, 240, 231, .7); opacity: 0; animation: fade .8s var(--ease) 1.15s forwards; }
+        @keyframes fade { to { opacity: 1; } }
+        .scroll-cue { display: inline-block; animation: nod 2.4s var(--ease) infinite; }
+        @keyframes nod { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(5px); } }
+
+        /* ---------- seções ---------- */
+        section { position: relative; padding: clamp(72px, 11vw, 150px) var(--gutter); }
+        section.light { background: var(--paper); color: var(--ink); }
+        section.dark { background: var(--night); color: var(--paper); }
+        .wrap { max-width: 1280px; margin: 0 auto; }
+
         .eyebrow {
-            font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-            color: var(--accent-light); font-weight: 600; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 14px; margin-bottom: clamp(36px, 6vw, 72px);
+            color: var(--ink-2);
         }
-        h1 {
-            font-family: var(--font-display); font-weight: 400;
-            font-size: clamp(40px, 7vw, 68px); line-height: 1.05; margin-bottom: 20px;
-        }
-        h1 em { color: var(--accent-light); }
-        .lead { font-size: 18px; color: var(--text-muted); max-width: 640px; }
-        .contact {
-            display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 28px;
-            font-size: 15px;
-        }
-        .contact a { color: var(--text-main); text-decoration: none; border-bottom: 1px solid var(--border-light); }
-        .contact a:hover { color: var(--accent-light); border-color: var(--accent-light); }
+        .dark .eyebrow { color: rgba(243, 240, 231, .6); }
+        .eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--line-light); }
+        .dark .eyebrow::after { background: var(--line-dark); }
 
-        .stats {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-            margin: 40px 0 8px;
-        }
-        .stat {
-            background: var(--bg-card); border: 1px solid var(--border-light);
-            border-radius: 14px; padding: 20px;
-        }
-        .stat strong {
-            display: block; font-family: var(--font-display); font-size: 34px;
-            font-weight: 400; color: var(--accent-light); line-height: 1.1;
-        }
-        .stat span { font-size: 13px; color: var(--text-muted); }
-
-        section { padding: 40px 0; border-top: 1px solid var(--border-light); }
         h2 {
-            font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
-            color: var(--text-muted); font-weight: 600; margin-bottom: 28px;
+            font-weight: 700; font-size: clamp(40px, 7vw, 104px); line-height: .98; letter-spacing: -.04em;
+            margin-bottom: clamp(32px, 5vw, 64px);
         }
+        h2 em { font-style: normal; color: var(--accent-ink); }
+        .dark h2 em { color: #b368f5; }
 
-        .job { display: grid; grid-template-columns: 170px 1fr; gap: 8px 32px; margin-bottom: 36px; }
-        .job:last-child { margin-bottom: 0; }
-        .job .when { font-size: 14px; color: var(--text-muted); padding-top: 4px; }
-        .job h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
-        .job .org { color: var(--accent-light); font-size: 15px; margin: 2px 0 12px; }
-        .job ul { padding-left: 18px; color: var(--text-muted); }
-        .job li { margin-bottom: 6px; }
-        .job li::marker { color: var(--accent); }
+        /* reveal */
+        .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease) calc(var(--i, 0) * .06s), transform .8s var(--ease) calc(var(--i, 0) * .06s); }
+        .rv.in { opacity: 1; transform: none; }
 
-        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag {
-            font-size: 14px; padding: 6px 14px; border-radius: 999px;
-            border: 1px solid var(--border-light); background: var(--bg-card);
+        /* sobre */
+        .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+        .statement { font-size: clamp(26px, 3.6vw, 52px); font-weight: 300; line-height: 1.12; letter-spacing: -.03em; }
+        .statement b { font-weight: 700; }
+        .portrait { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--night-2); }
+        .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); }
+        .portrait.in img { transform: scale(1); }
+        .portrait figcaption { position: absolute; left: 12px; bottom: 12px; color: #fff; mix-blend-mode: difference; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(40px, 6vw, 80px); border-top: 1px solid var(--line-light); }
+        .stat { padding: 24px 24px 0 0; }
+        .stat strong { display: block; font-family: var(--condensed); font-weight: 400; font-size: clamp(56px, 8vw, 120px); line-height: 1; color: var(--accent-ink); }
+        .stat span { color: var(--ink-2); font-size: 15px; }
+
+        /* experiência */
+        .job {
+            display: grid; grid-template-columns: 180px 1fr 1.2fr; gap: 12px clamp(20px, 4vw, 56px);
+            padding: 36px 0; border-top: 1px solid var(--line-light);
         }
+        .job:last-child { border-bottom: 1px solid var(--line-light); }
+        .job .when { color: var(--ink-2); padding-top: 6px; }
+        .job h3 { font-size: clamp(26px, 3.2vw, 44px); font-weight: 400; line-height: 1.05; letter-spacing: -.03em; transition: font-weight .5s var(--ease); }
+        .job:hover h3 { font-weight: 800; }
+        .job .org { margin-top: 10px; color: var(--accent-ink); }
+        .job ul { list-style: none; color: var(--ink-2); }
+        .job li { padding: 0 0 10px 18px; position: relative; }
+        .job li::before { content: '→'; position: absolute; left: 0; color: var(--accent-ink); }
 
-        .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        /* produtos */
         .product {
-            background: var(--bg-card); border: 1px solid var(--border-light);
-            border-radius: 14px; padding: 18px 20px;
+            display: grid; grid-template-columns: 56px 1fr 1.1fr auto; gap: 12px clamp(16px, 3vw, 40px); align-items: baseline;
+            padding: 26px 0; border-top: 1px solid var(--line-dark); transition: padding .5s var(--ease);
         }
-        .product b { display: block; font-size: 16px; margin-bottom: 2px; }
-        .product span { font-size: 14px; color: var(--text-muted); }
+        .product:last-child { border-bottom: 1px solid var(--line-dark); }
+        .product:hover { padding-left: 14px; }
+        .product .n { color: rgba(243, 240, 231, .45); }
+        .product h3 { font-size: clamp(28px, 4.2vw, 60px); font-weight: 300; line-height: 1; letter-spacing: -.035em; transition: font-weight .5s var(--ease), color .35s var(--ease); }
+        .product:hover h3 { font-weight: 800; color: #b368f5; }
+        .product p { color: rgba(243, 240, 231, .65); font-size: 16px; }
+        .product .tag { color: rgba(243, 240, 231, .6); border: 1px solid var(--line-dark); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
 
-        .cta { text-align: center; padding: 56px 0 72px; }
-        .cta h2 { margin-bottom: 16px; }
-        .cta p { color: var(--text-muted); margin-bottom: 24px; }
+        /* foco + clientes */
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tags span { border: 1px solid var(--line-light); border-radius: 999px; padding: 9px 18px; font-size: 16px; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
+        .tags span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-        footer { border-top: 1px solid var(--border-light); padding: 24px 0; font-size: 13px; color: var(--text-muted); }
+        .marquee { overflow: hidden; margin: clamp(48px, 7vw, 96px) calc(var(--gutter) * -1) 0; border-block: 1px solid var(--line-light); }
+        .marquee .track { display: flex; gap: 56px; width: max-content; padding: 28px 0; animation: slide 34s linear infinite; }
+        .marquee span { font-family: var(--condensed); font-size: clamp(36px, 6vw, 84px); text-transform: uppercase; line-height: 1; }
+        .marquee span i { font-style: normal; color: var(--accent-ink); margin-left: 56px; }
+        @keyframes slide { to { transform: translateX(-50%); } }
+        .clients-label { margin-top: 56px; color: var(--ink-2); }
 
-        @media (max-width: 680px) {
-            .job { grid-template-columns: 1fr; }
+        /* contato */
+        .contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+        .contact h2 { margin-bottom: 28px; }
+        .contact p.lead { color: rgba(243, 240, 231, .7); font-size: 19px; max-width: 520px; margin-bottom: 36px; }
+        .mail {
+            display: inline-block; font-size: clamp(26px, 4vw, 56px); font-weight: 300; letter-spacing: -.035em; text-decoration: none;
+            border-bottom: 2px solid var(--accent); padding-bottom: 6px; transition: font-weight .5s var(--ease), color .35s var(--ease);
+        }
+        .mail:hover { font-weight: 800; color: #b368f5; }
+        .contact .portrait { aspect-ratio: 4 / 5; }
+
+        footer { background: var(--night); color: rgba(243, 240, 231, .55); padding: 22px var(--gutter) 60px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: #fff; }
+
+        :focus-visible { outline: 2px solid #b368f5; outline-offset: 3px; }
+
+        @media (max-width: 860px) {
+            .about, .contact { grid-template-columns: 1fr; }
+            .job { grid-template-columns: 1fr; padding: 28px 0; }
+            .product { grid-template-columns: 36px 1fr; }
+            .product p { grid-column: 2; }
+            .product .tag { grid-column: 2; justify-self: start; }
             .stats { grid-template-columns: 1fr; }
-            .products { grid-template-columns: 1fr; }
-            .hero { padding-top: 48px; }
+            .stat { padding-bottom: 12px; }
+            .hero-meta { display: none; }
+            .nav .pill.links a:not(.on):nth-child(n+3) { display: none; }
+            .about .portrait { max-width: 420px; }
         }
 
-        /* Impressão / salvar em PDF: fundo claro, sem controles */
+        @media (prefers-reduced-motion: reduce) {
+            .hero h1 .ch { animation: none; transform: none; }
+            .tagline, .hero-meta { animation: none; opacity: 1; }
+            .rv { opacity: 1; transform: none; transition: none; }
+            .marquee .track, .scroll-cue { animation: none; }
+            .portrait img { transform: none; transition: none; }
+        }
+
+        /* PDF / impressão */
         @media print {
-            :root, [data-theme="dark"], [data-theme="light"] {
-                --bg-main: #fff; --bg-card: #fff; --text-main: #111;
-                --text-muted: #444; --border-light: #ddd; --accent: #5404A9; --accent-light: #5404A9;
-            }
-            .topbar, .cta, footer { display: none; }
-            .hero { padding: 0 0 16px; }
-            section { padding: 20px 0; break-inside: avoid; }
-            body { font-size: 12px; }
+            @page { margin: 14mm; }
+            body, section.dark, section.light, .hero, footer { background: #fff !important; color: #111 !important; }
+            .nav, .progress, .strip, .marquee, .scroll-cue, .portrait, .hero::after, .tags + .clients-label, footer { display: none !important; }
+            .hero { min-height: 0; padding: 0 0 10mm; }
+            .hero h1 { font-size: 54pt; margin-bottom: 8pt; }
+            .tagline, .hero-meta { opacity: 1 !important; animation: none; color: #333; }
+            section { padding: 8mm 0; break-inside: avoid; }
+            h2 { font-size: 22pt; margin-bottom: 6mm; }
+            .rv { opacity: 1 !important; transform: none !important; }
+            .product, .job { border-color: #ccc; }
+            .product h3, .job h3 { font-weight: 700; }
+            .product p, .product .n, .product .tag, .job ul, .job .when, .stat span { color: #333 !important; }
+            .stat strong, .job .org, h2 em { color: #5404A9 !important; }
+            .contact { grid-template-columns: 1fr; }
+            .mail { font-size: 16pt; }
+            .hero h1 .ch { animation: none; transform: none; }
         }
     </style>
 </head>
 
 <body>
-    <div class="topbar">
-        <div class="wrap">
-            <a class="back" href="index.html">← kavicki.com</a>
-            <div class="actions">
-                <button class="btn" id="langBtn" type="button">EN</button>
-                <button class="btn" id="themeBtn" type="button" aria-label="Tema">◐</button>
-                <button class="btn primary" type="button" onclick="window.print()">
-                    <span class="pt">Salvar PDF</span><span class="en">Save PDF</span>
-                </button>
+    <a class="skip" href="#sobre">Pular para o conteúdo</a>
+
+    <nav class="nav" aria-label="Principal">
+        <div class="pill"><a class="brand" href="#top">Jorge <span>Kavicki</span></a></div>
+        <div class="pill links">
+            <a class="on" href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
+            <a href="#experiencia"><span class="pt">Experiência</span><span class="en">Experience</span></a>
+            <a href="#produtos"><span class="pt">Produtos</span><span class="en">Products</span></a>
+            <a href="#cursos"><span class="pt">Cursos</span><span class="en">Courses</span></a>
+            <a href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+            <button id="langBtn" type="button" aria-label="Mudar idioma / Switch language">EN</button>
+        </div>
+    </nav>
+
+    <div class="progress mono" aria-hidden="true"><span id="pct">000</span>%</div>
+
+    <header class="hero" id="top">
+        <div class="strip" aria-hidden="true"><img id="stripImg" src="assets/jorge/strip-bw.jpg" alt=""></div>
+
+        <h1 aria-label="Jorge Kavicki">
+            <span class="row" aria-hidden="true" data-split>Jorge</span>
+            <span class="row" aria-hidden="true" data-split>Kavicki</span>
+        </h1>
+
+        <div class="hero-foot">
+            <p class="tagline">
+                <span class="pt"><b>Design</b> que vai pro ar.</span>
+                <span class="en"><b>Design</b> that ships.</span>
+            </p>
+            <div class="hero-meta mono">
+                <span>Product Designer</span>
+                <span><span class="pt">Fundador, </span><span class="en">Founder, </span>Kavicki</span>
+                <span>Rio de Janeiro</span>
+                <span class="scroll-cue">↓</span>
             </div>
         </div>
-    </div>
+    </header>
 
-    <main class="wrap">
-        <header class="hero">
-            <p class="eyebrow">
-                <span class="pt">Product Designer · Fundador da Kavicki</span>
-                <span class="en">Product Designer · Founder of Kavicki</span>
-            </p>
-            <h1>Jorge <em>Kavicki</em></h1>
-            <p class="lead">
-                <span class="pt">Designer de produto com mais de 10 anos de experiência em web, mobile e SaaS. Lidero a
-                    Kavicki, estúdio de design e software que entrega produtos de ponta a ponta, e atuo como Senior
-                    Product Designer em um dos maiores grupos de educação do Brasil. Trabalho 100% remoto.</span>
-                <span class="en">Product designer with 10+ years of experience across web, mobile and SaaS. I lead
-                    Kavicki, a design and software studio that delivers products end to end, and I work as a Senior
-                    Product Designer at one of Brazil's largest education groups. Fully remote.</span>
-            </p>
-            <div class="contact">
-                <a href="mailto:jorge@kavicki.com">jorge@kavicki.com</a>
-                <a href="https://kavicki.com">kavicki.com</a>
-                <span class="pt">Rio de Janeiro, Brasil</span>
-                <span class="en">Rio de Janeiro, Brazil</span>
+    <main id="main">
+        <!-- 01 SOBRE -->
+        <section class="light" id="sobre">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>01</span><span class="pt">Sobre</span><span class="en">About</span></div>
+                <div class="about">
+                    <div>
+                        <p class="statement rv">
+                            <span class="pt">Desenho produtos digitais <b>do primeiro rascunho à loja de aplicativos.</b> São mais de dez anos entre web, mobile e SaaS, hoje como Senior Product Designer e como fundador da Kavicki, estúdio de design e software.</span>
+                            <span class="en">I design digital products <b>from the first sketch to the app store.</b> Over ten years across web, mobile and SaaS, today as a Senior Product Designer and as founder of Kavicki, a design and software studio.</span>
+                        </p>
+                        <div class="stats">
+                            <div class="stat rv" style="--i:1"><strong>10+</strong><span class="pt">anos de experiência</span><span class="en">years of experience</span></div>
+                            <div class="stat rv" style="--i:2"><strong>6</strong><span class="pt">países com clientes atendidos</span><span class="en">countries with clients served</span></div>
+                            <div class="stat rv" style="--i:3"><strong>5</strong><span class="pt">produtos próprios</span><span class="en">own products</span></div>
+                        </div>
+                    </div>
+                    <figure class="portrait rv" style="--i:2">
+                        <img src="assets/jorge/crossed.jpg" alt="Retrato de Jorge Kavicki, de braços cruzados, camisa preta" loading="lazy">
+                        <figcaption class="mono">Jorge Kavicki</figcaption>
+                    </figure>
+                </div>
             </div>
+        </section>
 
-            <div class="stats">
-                <div class="stat"><strong>10+</strong>
-                    <span class="pt">anos de experiência</span><span class="en">years of experience</span></div>
-                <div class="stat"><strong>6</strong>
-                    <span class="pt">países com clientes atendidos</span><span class="en">countries with clients served</span></div>
-                <div class="stat"><strong>5</strong>
-                    <span class="pt">produtos próprios (SaaS e apps)</span><span class="en">own products (SaaS and apps)</span></div>
-            </div>
-        </header>
+        <!-- 02 EXPERIÊNCIA -->
+        <section class="light" id="experiencia" style="padding-top:0">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>02</span><span class="pt">Experiência</span><span class="en">Experience</span></div>
+                <h2 class="rv"><span class="pt">Experiência<em>.</em></span><span class="en">Experience<em>.</em></span></h2>
 
-        <section>
-            <h2><span class="pt">Experiência</span><span class="en">Experience</span></h2>
-
-            <div class="job">
-                <div class="when"><span class="pt">Mar/2022 — hoje</span><span class="en">Mar 2022 — present</span></div>
-                <div>
-                    <h3>Senior Product Designer</h3>
-                    <div class="org">Kroton / Cogna · <span class="pt">remoto, PJ</span><span class="en">remote, contractor</span></div>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Mar/2022 — hoje</span><span class="en">Mar 2022 — present</span></div>
+                    <div>
+                        <h3>Senior Product Designer</h3>
+                        <div class="org mono">Kroton / Cogna · <span class="pt">remoto, PJ</span><span class="en">remote, contractor</span></div>
+                    </div>
                     <ul class="pt">
                         <li>Responsável pela jornada de ingresso de graduação, pós-graduação e medicina: funil, área do candidato e o site anhanguera.com.</li>
                         <li>Design system desses produtos, agora em migração para o design system central da companhia.</li>
@@ -241,79 +377,168 @@
                         <li>Own the admissions journey for undergraduate, graduate and medicine programs: funnel, candidate area and the anhanguera.com website.</li>
                         <li>Design system for these products, currently being migrated to the company's central design system.</li>
                     </ul>
-                </div>
-            </div>
+                </article>
 
-            <div class="job">
-                <div class="when"><span class="pt">10+ anos</span><span class="en">10+ years</span></div>
-                <div>
-                    <h3><span class="pt">Fundador e líder criativo</span><span class="en">Founder and creative lead</span></h3>
-                    <div class="org">Kavicki · <span class="pt">estúdio de design e software</span><span class="en">design and software studio</span></div>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">10+ anos</span><span class="en">10+ years</span></div>
+                    <div>
+                        <h3><span class="pt">Fundador e líder criativo</span><span class="en">Founder and creative lead</span></h3>
+                        <div class="org mono">Kavicki · <span class="pt">estúdio de design e software</span><span class="en">design and software studio</span></div>
+                    </div>
                     <ul class="pt">
-                        <li>Entrega de produtos web, mobile e SaaS, do design à publicação na App Store e no Google Play.</li>
-                        <li>Clientes incluem Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda e Agrobee, em seis países.</li>
+                        <li>Produtos web, mobile e SaaS, do design à publicação na App Store e no Google Play.</li>
+                        <li>Clientes como Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda e Agrobee, em seis países.</li>
                         <li>Desenvolvimento com IA integrado ao processo de design e engenharia.</li>
-                        <li>Criação e lançamento de produtos próprios, listados abaixo.</li>
                     </ul>
                     <ul class="en">
-                        <li>Delivery of web, mobile and SaaS products, from design to App Store and Google Play release.</li>
-                        <li>Clients include Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda and Agrobee, across six countries.</li>
+                        <li>Web, mobile and SaaS products, from design to App Store and Google Play release.</li>
+                        <li>Clients such as Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda and Agrobee, across six countries.</li>
                         <li>AI-assisted development built into the design and engineering process.</li>
-                        <li>Creation and launch of own products, listed below.</li>
                     </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03 PRODUTOS -->
+        <section class="dark" id="produtos">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>03</span><span class="pt">Produtos próprios</span><span class="en">Own products</span></div>
+                <h2 class="rv"><span class="pt">Produtos<em>.</em></span><span class="en">Products<em>.</em></span></h2>
+
+                <div class="product rv"><span class="n mono">01</span><h3>Llord</h3>
+                    <p><span class="pt">Gestão de imóveis e aluguéis.</span><span class="en">Property and rental management.</span></p><span class="tag mono">App Store</span></div>
+                <div class="product rv"><span class="n mono">02</span><h3>GymApp</h3>
+                    <p><span class="pt">SaaS de gestão de academia.</span><span class="en">Gym management SaaS.</span></p><span class="tag mono">App Store</span></div>
+                <div class="product rv"><span class="n mono">03</span><h3>kbot</h3>
+                    <p><span class="pt">Agente de IA no WhatsApp para atendimento e pré-atendimento.</span><span class="en">AI agent on WhatsApp for customer service and pre-sales.</span></p><span class="tag mono">IA · WhatsApp</span></div>
+                <div class="product rv"><span class="n mono">04</span><h3>Alento</h3>
+                    <p><span class="pt">BPO financeiro com agente de IA.</span><span class="en">Financial BPO with an AI agent.</span></p><span class="tag mono">SaaS · IA</span></div>
+                <div class="product rv"><span class="n mono">05</span><h3>Krovo</h3>
+                    <p><span class="pt">Produto SaaS da Kavicki.</span><span class="en">Kavicki SaaS product.</span></p><span class="tag mono">SaaS</span></div>
+                <div class="product rv"><span class="n mono">06</span><h3>Churrapp · Pendurô · Natalina · Cria</h3>
+                    <p><span class="pt">Apps de consumo lançados e em produção.</span><span class="en">Consumer apps launched and in production.</span></p><span class="tag mono">Mobile</span></div>
+            </div>
+        </section>
+
+        <!-- 03b CURSOS -->
+        <section class="light" id="cursos" style="padding-top:0">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>04</span><span class="pt">Formação e cursos</span><span class="en">Education and courses</span></div>
+                <h2 class="rv"><span class="pt">Cursos<em>.</em></span><span class="en">Courses<em>.</em></span></h2>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Ago/2026</span><span class="en">Aug 2026</span></div>
+                    <div><h3><span class="pt">AI Fluency: Framework &amp; Foundations</span><span class="en">AI Fluency: Framework &amp; Foundations</span></h3><div class="org mono">Anthropic</div></div>
+                    <ul class="pt"><li>Delegação, descrição, discernimento e diligência na colaboração humano–IA.</li></ul><ul class="en"><li>Delegation, description, discernment and diligence in human–AI collaboration.</li></ul>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Jun/2026</span><span class="en">Jun 2026</span></div>
+                    <div><h3><span class="pt">Claude 101</span><span class="en">Claude 101</span></h3><div class="org mono">Anthropic</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Jan/2026</span><span class="en">Jan 2026</span></div>
+                    <div><h3><span class="pt">UP Digital Finanças</span><span class="en">UP Digital Finanças</span></h3><div class="org mono">Sebrae · Programa Oxigena</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Dez/2024</span><span class="en">Dec 2024</span></div>
+                    <div><h3><span class="pt">Extensão em Design Centrado no Usuário</span><span class="en">Extension course in User-Centered Design</span></h3><div class="org mono">PUCRS</div></div>
+                    <ul class="pt"><li>Ministrado por Don Norman e Marcelo Soares Pimenta: UX remoto, acessibilidade e tendências.</li></ul><ul class="en"><li>Taught by Don Norman and Marcelo Soares Pimenta: remote UX, accessibility and future trends.</li></ul>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Out/2024</span><span class="en">Oct 2024</span></div>
+                    <div><h3><span class="pt">Certificação em Design System</span><span class="en">Design System Certification</span></h3><div class="org mono">cfPRO® · Curso de Figma</div></div>
+                    <ul class="pt"><li>Governança, design tokens, variáveis, variantes e auto layout.</li></ul><ul class="en"><li>Governance, design tokens, variables, variants and auto layout.</li></ul>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Mar/2024</span><span class="en">Mar 2024</span></div>
+                    <div><h3><span class="pt">Palestrante, TDC Summit IA SP</span><span class="en">Speaker, TDC Summit AI SP</span></h3><div class="org mono">The Developer's Conference</div></div>
+                    <ul class="pt"><li>Cases de IA e agricultura realizados para a Agrobee.</li></ul><ul class="en"><li>AI and agriculture cases delivered for Agrobee.</li></ul>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Jul/2022</span><span class="en">Jul 2022</span></div>
+                    <div><h3><span class="pt">UI &amp; Design System</span><span class="en">UI &amp; Design System</span></h3><div class="org mono">Panamericana · Escola de Arte e Design</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">Dez/2021</span><span class="en">Dec 2021</span></div>
+                    <div><h3><span class="pt">Design Thinking · Inovação</span><span class="en">Design Thinking · Innovation</span></h3><div class="org mono">Centro Paula Souza · Sebrae</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">2020</span><span class="en">2020</span></div>
+                    <div><h3><span class="pt">Princípios e fundamentos de UX/UI</span><span class="en">UX/UI principles and fundamentals</span></h3><div class="org mono">Universidade de São Paulo</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">2020</span><span class="en">2020</span></div>
+                    <div><h3><span class="pt">Segunda Maratona de UX</span><span class="en">Second UX Marathon</span></h3><div class="org mono">UX Unicórnio</div></div>
+                    <div></div>
+                </article>
+                <article class="job rv">
+                    <div class="when mono"><span class="pt">2013 — 2014</span><span class="en">2013 — 2014</span></div>
+                    <div><h3><span class="pt">Comunicação Visual e Design</span><span class="en">Visual Communication and Design</span></h3><div class="org mono">ETEC · Escola Técnica Estadual de São Paulo</div></div>
+                    <div></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04 FOCO -->
+        <section class="light" id="foco">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>05</span><span class="pt">Foco</span><span class="en">Focus</span></div>
+                <h2 class="rv"><span class="pt">Foco<em>.</em></span><span class="en">Focus<em>.</em></span></h2>
+                <div class="tags rv">
+                    <span>Product Design</span><span>Design Systems</span><span>UX / UI</span>
+                    <span>Mobile (iOS / Android)</span><span>SaaS</span><span>Web</span>
+                    <span class="pt">Publicação de apps</span><span class="en">App publishing</span>
+                    <span class="pt">Desenvolvimento com IA</span><span class="en">AI-assisted development</span>
+                </div>
+                <p class="clients-label mono rv"><span class="pt">Clientes</span><span class="en">Clients</span></p>
+            </div>
+            <div class="marquee" aria-label="Clientes: Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda, Agrobee">
+                <div class="track" aria-hidden="true">
+                    <span>Anhanguera<i>✦</i></span><span>Samsung<i>✦</i></span><span>Vivo<i>✦</i></span><span>Batavo<i>✦</i></span><span>Frísia<i>✦</i></span><span>Castrolanda<i>✦</i></span><span>Agrobee<i>✦</i></span>
+                    <span>Anhanguera<i>✦</i></span><span>Samsung<i>✦</i></span><span>Vivo<i>✦</i></span><span>Batavo<i>✦</i></span><span>Frísia<i>✦</i></span><span>Castrolanda<i>✦</i></span><span>Agrobee<i>✦</i></span>
                 </div>
             </div>
         </section>
 
-        <section>
-            <h2><span class="pt">Produtos próprios</span><span class="en">Own products</span></h2>
-            <div class="products">
-                <div class="product"><b>Llord</b>
-                    <span class="pt">Gestão de imóveis e aluguéis. Na App Store.</span><span class="en">Property and rental management. On the App Store.</span></div>
-                <div class="product"><b>GymApp</b>
-                    <span class="pt">SaaS de gestão de academia. Na App Store.</span><span class="en">Gym management SaaS. On the App Store.</span></div>
-                <div class="product"><b>kbot</b>
-                    <span class="pt">Agente de IA no WhatsApp para atendimento e pré-atendimento.</span><span class="en">AI agent on WhatsApp for customer service and pre-sales.</span></div>
-                <div class="product"><b>Alento</b>
-                    <span class="pt">BPO financeiro com agente de IA.</span><span class="en">Financial BPO with an AI agent.</span></div>
-                <div class="product"><b>Krovo</b>
-                    <span class="pt">Produto SaaS da Kavicki.</span><span class="en">Kavicki SaaS product.</span></div>
-                <div class="product"><b>Churrapp · Pendurô · Natalina · Cria</b>
-                    <span class="pt">Apps de consumo lançados e em produção.</span><span class="en">Consumer apps launched and in production.</span></div>
+        <!-- 05 CONTATO -->
+        <section class="dark" id="contato">
+            <div class="wrap">
+                <div class="eyebrow mono rv"><span>06</span><span class="pt">Contato</span><span class="en">Contact</span></div>
+                <div class="contact">
+                    <div>
+                        <h2 class="rv"><span class="pt">Vamos conversar<em>.</em></span><span class="en">Let's talk<em>.</em></span></h2>
+                        <p class="lead rv">
+                            <span class="pt">Disponível para projetos e contratos remotos, como designer ou como estúdio.</span>
+                            <span class="en">Available for remote projects and contracts, as a designer or as a studio.</span>
+                        </p>
+                        <a class="mail rv" href="mailto:jorge@kavicki.com">jorge@kavicki.com</a>
+                    </div>
+                    <figure class="portrait rv" style="--i:2">
+                        <img src="assets/jorge/smile.jpg" alt="Retrato de Jorge Kavicki sorrindo, de terno claro" loading="lazy">
+                    </figure>
+                </div>
             </div>
-        </section>
-
-        <section>
-            <h2><span class="pt">Foco</span><span class="en">Focus</span></h2>
-            <div class="tags">
-                <span class="tag">Product Design</span>
-                <span class="tag">Design Systems</span>
-                <span class="tag">UX / UI</span>
-                <span class="tag">Mobile (iOS / Android)</span>
-                <span class="tag">SaaS</span>
-                <span class="tag">Web</span>
-                <span class="tag"><span class="pt">Publicação de apps</span><span class="en">App publishing</span></span>
-                <span class="tag"><span class="pt">Desenvolvimento com IA</span><span class="en">AI-assisted development</span></span>
-            </div>
-        </section>
-
-        <section class="cta">
-            <h2><span class="pt">Vamos conversar</span><span class="en">Let's talk</span></h2>
-            <p class="pt">Disponível para projetos e contratos remotos, como designer ou como estúdio.</p>
-            <p class="en">Available for remote projects and contracts, as a designer or as a studio.</p>
-            <a class="btn primary" href="mailto:jorge@kavicki.com">jorge@kavicki.com</a>
         </section>
     </main>
 
-    <footer>
-        <div class="wrap">© 2026 Kavicki · kavicki.com</div>
+    <footer class="mono">
+        <span>© 2026 Kavicki</span>
+        <a href="index.html">kavicki.com</a>
+        <a href="#top"><span class="pt">Voltar ao topo</span><span class="en">Back to top</span> ↑</a>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
     <script>
         (function () {
             var root = document.documentElement;
-            var langBtn = document.getElementById('langBtn');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+            /* idioma */
+            var langBtn = document.getElementById('langBtn');
             function applyLang(l) {
                 root.setAttribute('data-lang', l);
                 root.setAttribute('lang', l === 'pt' ? 'pt-BR' : 'en');
@@ -321,16 +546,78 @@
                 try { localStorage.setItem('language', l); } catch (e) { }
             }
             applyLang(root.getAttribute('data-lang') || 'pt');
-
             langBtn.addEventListener('click', function () {
                 applyLang(root.getAttribute('data-lang') === 'pt' ? 'en' : 'pt');
             });
 
-            document.getElementById('themeBtn').addEventListener('click', function () {
-                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                root.setAttribute('data-theme', next);
-                try { localStorage.setItem('theme', next); } catch (e) { }
+            /* letras do título */
+            var n = 0;
+            document.querySelectorAll('[data-split]').forEach(function (el) {
+                var text = el.textContent; el.textContent = '';
+                text.split('').forEach(function (c) {
+                    var s = document.createElement('span');
+                    s.className = 'ch'; s.style.setProperty('--i', n++); s.textContent = c;
+                    el.appendChild(s);
+                });
             });
+
+            /* revelar ao rolar */
+            var items = document.querySelectorAll('.rv, .portrait');
+            if (reduce || !('IntersectionObserver' in window)) {
+                items.forEach(function (e) { e.classList.add('in'); });
+            } else {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+                items.forEach(function (e) { io.observe(e); });
+            }
+
+            /* link ativo no menu */
+            var links = document.querySelectorAll('.pill.links a');
+            var map = {};
+            links.forEach(function (a) { map[a.getAttribute('href')] = a; });
+            if ('IntersectionObserver' in window) {
+                var so = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) {
+                            var id = en.target.id;
+                            var key = id === 'foco' ? '#cursos' : '#' + id;
+                            if (map[key]) { links.forEach(function (a) { a.classList.remove('on'); }); map[key].classList.add('on'); }
+                        }
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+                document.querySelectorAll('section[id]').forEach(function (s) { so.observe(s); });
+            }
+
+            /* progresso + parallax da faixa */
+            var pct = document.getElementById('pct');
+            var strip = document.getElementById('stripImg');
+            function onScroll(y) {
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var p = max > 0 ? Math.round((y / max) * 100) : 0;
+                pct.textContent = String(p).padStart(3, '0');
+                if (!reduce && strip && y < window.innerHeight * 1.2) {
+                    strip.style.transform = 'translateY(' + (-y * 0.12) + 'px)';
+                }
+            }
+
+            /* scroll suave (Lenis), com fallback para o scroll normal */
+            if (window.Lenis && !reduce) {
+                var lenis = new Lenis({ duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+                lenis.on('scroll', function (e) { onScroll(e.scroll); });
+                (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+                document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+                    a.addEventListener('click', function (ev) {
+                        var t = document.querySelector(a.getAttribute('href'));
+                        if (t) { ev.preventDefault(); lenis.scrollTo(t, { offset: 0 }); }
+                    });
+                });
+            } else {
+                window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
+            }
+            onScroll(0);
         })();
     </script>
 </body>

@@ -38,3 +38,6 @@ backup-site-novembro/
 publicar-sebrae/
 publicar-site/
 publicar-site.zip
+
+# Fotos pessoais: não versionar no repositório público
+assets/jorge/
