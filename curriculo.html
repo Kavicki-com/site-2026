@@ -250,6 +250,12 @@
         .work h4 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; transition: font-weight .5s var(--ease); }
         .work:hover h4 { font-weight: 800; }
         .work figcaption span { color: var(--ink-2); }
+        .work { cursor: zoom-in; }
+        .lb { position: fixed; inset: 0; z-index: 90; background: rgba(18,18,18,.94); display: none; overflow-y: auto; overscroll-behavior: contain; padding: 72px var(--gutter) 40px; }
+        .lb.open { display: block; }
+        .lb img { display: block; width: min(1100px, 100%); height: auto; margin: 0 auto; background: #fff; }
+        .lb-bar { position: fixed; top: 16px; left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; align-items: center; color: var(--paper); z-index: 91; pointer-events: none; }
+        .lb-bar button { pointer-events: auto; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; padding: 12px 18px; cursor: pointer; }
         @media (max-width: 860px) { .works { grid-template-columns: repeat(2, 1fr); } }
 
         /* contato */
@@ -455,10 +461,10 @@
                 <div class="eyebrow mono rv"><span>04</span><span class="pt">Projetos</span><span class="en">Projects</span></div>
                 <h2 class="rv"><span class="pt">Projetos<em>.</em></span><span class="en">Projects<em>.</em></span></h2>
                 <div class="works">
-                    <figure class="work rv" style="--i:0"><div class="work-img"><img src="assets/portfolio/cases/anhanguera-thumb.jpg" alt="Anhanguera" loading="lazy"></div><figcaption><h4>Anhanguera</h4><span class="mono">UX/UI · Plataforma Web</span></figcaption></figure>
-                    <figure class="work rv" style="--i:1"><div class="work-img"><img src="assets/portfolio/cases/agrobee-thumb.jpg" alt="AgroBee" loading="lazy"></div><figcaption><h4>AgroBee</h4><span class="mono">UX/UI · App Mobile</span></figcaption></figure>
-                    <figure class="work rv" style="--i:2"><div class="work-img"><img src="assets/portfolio/cases/captar-thumb.jpg" alt="Captar Live" loading="lazy"></div><figcaption><h4>Captar Live</h4><span class="mono">UX/UI · App Mobile</span></figcaption></figure>
-                    <figure class="work rv" style="--i:3"><div class="work-img"><img src="assets/portfolio/cases/flexo-thumb.jpg" alt="Flexo" loading="lazy"></div><figcaption><h4>Flexo</h4><span class="mono">Design System</span></figcaption></figure>
+                    <figure class="work rv" style="--i:0" data-full="assets/portfolio/cases/anhanguera.jpg" data-title="Anhanguera" role="button" tabindex="0" aria-label="Ver Anhanguera completo"><div class="work-img"><img src="assets/portfolio/cases/anhanguera-thumb.jpg" alt="Anhanguera" loading="lazy"></div><figcaption><h4>Anhanguera</h4><span class="mono">UX/UI · Plataforma Web</span></figcaption></figure>
+                    <figure class="work rv" style="--i:1" data-full="assets/portfolio/cases/agrobee.jpg" data-title="AgroBee" role="button" tabindex="0" aria-label="Ver AgroBee completo"><div class="work-img"><img src="assets/portfolio/cases/agrobee-thumb.jpg" alt="AgroBee" loading="lazy"></div><figcaption><h4>AgroBee</h4><span class="mono">UX/UI · App Mobile</span></figcaption></figure>
+                    <figure class="work rv" style="--i:2" data-full="assets/portfolio/cases/captar.jpg" data-title="Captar Live" role="button" tabindex="0" aria-label="Ver Captar Live completo"><div class="work-img"><img src="assets/portfolio/cases/captar-thumb.jpg" alt="Captar Live" loading="lazy"></div><figcaption><h4>Captar Live</h4><span class="mono">UX/UI · App Mobile</span></figcaption></figure>
+                    <figure class="work rv" style="--i:3" data-full="assets/portfolio/cases/flexo.jpg" data-title="Flexo" role="button" tabindex="0" aria-label="Ver Flexo completo"><div class="work-img"><img src="assets/portfolio/cases/flexo-thumb.jpg" alt="Flexo" loading="lazy"></div><figcaption><h4>Flexo</h4><span class="mono">Design System</span></figcaption></figure>
                 </div>
             </div>
         </section>
@@ -576,6 +582,8 @@
         <a href="#top"><span class="pt">Voltar ao topo</span><span class="en">Back to top</span> ↑</a>
     </footer>
 
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Projeto"><div class="lb-bar"><span class="mono" id="lbT"></span><button type="button" id="lbX">Fechar ✕</button></div><img id="lbI" alt=""></div>
+
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
     <script>
         (function () {
@@ -650,7 +658,7 @@
 
             /* scroll suave (Lenis), com fallback para o scroll normal */
             if (window.Lenis && !reduce) {
-                var lenis = new Lenis({ duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+                var lenis = window.__lenis = new Lenis({ duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
                 lenis.on('scroll', function (e) { onScroll(e.scroll); });
                 (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
                 document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -662,6 +670,25 @@
             } else {
                 window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
             }
+
+            /* projeto completo ao clicar */
+            var lb = document.getElementById('lb'), lbI = document.getElementById('lbI'), lbT = document.getElementById('lbT');
+            function openLb(el) {
+                lbI.src = el.getAttribute('data-full'); lbI.alt = el.getAttribute('data-title'); lbT.textContent = el.getAttribute('data-title');
+                lb.classList.add('open'); lb.scrollTop = 0; document.body.style.overflow = 'hidden';
+                if (window.__lenis) window.__lenis.stop();
+            }
+            function closeLb() {
+                lb.classList.remove('open'); document.body.style.overflow = '';
+                if (window.__lenis) window.__lenis.start();
+            }
+            document.querySelectorAll('.work[data-full]').forEach(function (el) {
+                el.addEventListener('click', function () { openLb(el); });
+                el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(el); } });
+            });
+            document.getElementById('lbX').addEventListener('click', closeLb);
+            lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
             onScroll(0);
         })();
     </script>
