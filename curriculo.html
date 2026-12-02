@@ -221,13 +221,19 @@
         .product p { color: rgba(243, 240, 231, .65); font-size: 16px; }
         .product .tag { color: rgba(243, 240, 231, .6); border: 1px solid var(--line-dark); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
 
+        .product { grid-template-columns: 56px 1fr 1.1fr auto 132px !important; align-items: center !important; }
+        .pimg { width: 132px; height: 92px; overflow: hidden; border-radius: 4px; background: var(--night-2); }
+        .pimg img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) brightness(.85); transition: filter .6s var(--ease), transform .9s var(--ease); }
+        .product:hover .pimg img { filter: none; transform: scale(1.08); }
+        @media (max-width: 860px) { .product { grid-template-columns: 36px 1fr 96px !important; } .product .pimg { grid-column: 3; grid-row: 1 / span 3; width: 96px; height: 120px; } }
         /* foco + clientes */
         .tags { display: flex; flex-wrap: wrap; gap: 10px; }
         .tags span { border: 1px solid var(--line-light); border-radius: 999px; padding: 9px 18px; font-size: 16px; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
         .tags span:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-        .marquee { overflow: hidden; margin: clamp(48px, 7vw, 96px) calc(var(--gutter) * -1) 0; border-block: 1px solid var(--line-light); }
-        .marquee .track { display: flex; gap: 56px; width: max-content; padding: 28px 0; animation: slide 34s linear infinite; }
+        .marquee { overflow: hidden; background: var(--night); margin: clamp(48px, 7vw, 96px) calc(var(--gutter) * -1) 0; }
+        .marquee img { height: 104px; width: auto; opacity: .75; filter: grayscale(1); flex: none; }
+        .marquee .track { display: flex; align-items: center; gap: 64px; width: max-content; padding: 28px 0; animation: slide 34s linear infinite; }
         .marquee span { font-family: var(--condensed); font-size: clamp(36px, 6vw, 84px); text-transform: uppercase; line-height: 1; }
         .marquee span i { font-style: normal; color: var(--accent-ink); margin-left: 56px; }
         @keyframes slide { to { transform: translateX(-50%); } }
@@ -235,7 +241,7 @@
 
         .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); }
         .work-img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--paper-2); }
-        .work-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transform: scale(1.02); transition: filter .6s var(--ease), transform .9s var(--ease); }
+        .work-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transform: scale(1.02); transition: filter .6s var(--ease), transform .9s var(--ease); }
         .work:hover .work-img img { filter: none; transform: scale(1.07); }
         .work h4 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; margin-top: 12px; transition: font-weight .5s var(--ease); }
         .work:hover h4 { font-weight: 800; }
@@ -255,7 +261,7 @@
         .mail:hover { font-weight: 800; color: #b368f5; }
         #contato { overflow: hidden; }
         .contact .portrait.bleed { aspect-ratio: auto; background: transparent; border-radius: 0; margin-left: calc(var(--gutter) * -1 - 16%); align-self: end; }
-        .contact .portrait.bleed img { height: auto; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,.4)); }
+        .contact .portrait.bleed img { height: auto; object-fit: contain; opacity: .78; -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 98%), linear-gradient(to top, transparent 0, #000 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 55%, transparent 98%), linear-gradient(to top, transparent 0, #000 22%); mask-composite: intersect; }
 
         footer { background: var(--night); color: rgba(243, 240, 231, .55); padding: 22px var(--gutter) 60px; border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         footer a { text-decoration: none; }
@@ -419,16 +425,21 @@
             <div class="wrap">
                 <div class="eyebrow mono rv"><span>03</span><span class="pt">Produtos próprios</span><span class="en">Own products</span></div>
                 <h2 class="rv"><span class="pt">Produtos<em>.</em></span><span class="en">Products<em>.</em></span></h2>
+
                 <div class="product rv"><span class="n mono">01</span><h3>GymApp</h3>
-                    <p><span class="pt">SaaS de gestão de academia.</span><span class="en">Gym management SaaS.</span></p><span class="tag mono">App Store</span></div>
+                    <p><span class="pt">SaaS de gestão de academia.</span><span class="en">Gym management SaaS.</span></p><span class="tag mono">App Store</span><div class="pimg"><img src="assets/products/gymapp/tela.webp" alt="GymApp" loading="lazy"></div></div>
                 <div class="product rv"><span class="n mono">02</span><h3>kbot</h3>
-                    <p><span class="pt">Agente de IA no WhatsApp para atendimento e pré-atendimento.</span><span class="en">AI agent on WhatsApp for customer service and pre-sales.</span></p><span class="tag mono">IA · WhatsApp</span></div>
+                    <p><span class="pt">Agente de IA no WhatsApp para atendimento e pré-atendimento.</span><span class="en">AI agent on WhatsApp for customer service and pre-sales.</span></p><span class="tag mono">IA · WhatsApp</span><div class="pimg"><img src="assets/products/kbot/mockup.png" alt="kbot" loading="lazy"></div></div>
                 <div class="product rv"><span class="n mono">03</span><h3>Alento</h3>
-                    <p><span class="pt">BPO financeiro com agente de IA.</span><span class="en">Financial BPO with an AI agent.</span></p><span class="tag mono">SaaS · IA</span></div>
+                    <p><span class="pt">BPO financeiro com agente de IA.</span><span class="en">Financial BPO with an AI agent.</span></p><span class="tag mono">SaaS · IA</span><div class="pimg"><img src="assets/products/alento/tela.png" alt="Alento" loading="lazy"></div></div>
                 <div class="product rv"><span class="n mono">04</span><h3>Krovo</h3>
-                    <p><span class="pt">Produto SaaS da Kavicki.</span><span class="en">Kavicki SaaS product.</span></p><span class="tag mono">SaaS</span></div>
-                <div class="product rv"><span class="n mono">05</span><h3>Churrapp · Pendurô · Natalina · Cria</h3>
-                    <p><span class="pt">Apps de consumo lançados e em produção.</span><span class="en">Consumer apps launched and in production.</span></p><span class="tag mono">Mobile</span></div>
+                    <p><span class="pt">Gestão de obras e reformas.</span><span class="en">Construction and renovation management.</span></p><span class="tag mono">SaaS</span><div class="pimg"><img src="assets/products/krovo/demo-inicio.jpg" alt="Krovo" loading="lazy"></div></div>
+                <div class="product rv"><span class="n mono">05</span><h3>Churrapp</h3>
+                    <p><span class="pt">Planejador de churrasco: carne, bebida e divisão da conta com Pix.</span><span class="en">Barbecue planner: meat, drinks and bill splitting with Pix.</span></p><span class="tag mono">Mobile</span><div class="pimg"><img src="assets/products/churrapp/tela.webp" alt="Churrapp" loading="lazy"></div></div>
+                <div class="product rv"><span class="n mono">06</span><h3>Cria</h3>
+                    <p><span class="pt">Plano de negócios interativo, com SWOT e Business Model Canvas.</span><span class="en">Interactive business plan with SWOT and Business Model Canvas.</span></p><span class="tag mono">Mobile</span><div class="pimg"><img src="assets/products/cria/tela.jpg" alt="Cria" loading="lazy"></div></div>
+                <div class="product rv"><span class="n mono">07</span><h3>Pendurô · Natalina</h3>
+                    <p><span class="pt">Caderninho do fiado e amigo secreto com ceia, lançados e em produção.</span><span class="en">Credit notebook and secret santa with dinner planner, launched and in production.</span></p><span class="tag mono">Mobile</span><div class="pimg" style="visibility:hidden"></div></div>
             </div>
         </section>
 
@@ -446,6 +457,13 @@
                     <figure class="work rv" style="--i:1"><div class="work-img"><img src="assets/portfolio/farmnote.png" alt="Farmnote" loading="lazy"></div><figcaption><h4>Farmnote</h4><span class="mono">App Mobile</span></figcaption></figure>
                     <figure class="work rv" style="--i:2"><div class="work-img"><img src="assets/portfolio/walltoall.png" alt="Wall to All" loading="lazy"></div><figcaption><h4>Wall to All</h4><span class="mono">App Mobile</span></figcaption></figure>
                     <figure class="work rv" style="--i:3"><div class="work-img"><img src="assets/portfolio/kw.png" alt="Clube do KW" loading="lazy"></div><figcaption><h4>Clube do KW</h4><span class="mono">App Mobile</span></figcaption></figure>
+                    <figure class="work rv" style="--i:0"><div class="work-img"><img src="assets/portfolio/extra/batavo-site.jpg" alt="Rações Batavo" loading="lazy"></div><figcaption><h4>Rações Batavo</h4><span class="mono">Site</span></figcaption></figure>
+                    <figure class="work rv" style="--i:1"><div class="work-img"><img src="assets/portfolio/extra/softaic-site.jpg" alt="Softaic" loading="lazy"></div><figcaption><h4>Softaic</h4><span class="mono">Site</span></figcaption></figure>
+                    <figure class="work rv" style="--i:2"><div class="work-img"><img src="assets/portfolio/extra/samsung.jpg" alt="Samsung" loading="lazy"></div><figcaption><h4>Samsung</h4><span class="mono">Social Media</span></figcaption></figure>
+                    <figure class="work rv" style="--i:3"><div class="work-img"><img src="assets/portfolio/extra/vivo.jpg" alt="Vivo" loading="lazy"></div><figcaption><h4>Vivo</h4><span class="mono">Social Media</span></figcaption></figure>
+                    <figure class="work rv" style="--i:0"><div class="work-img"><img src="assets/portfolio/extra/catho.jpg" alt="Catho" loading="lazy"></div><figcaption><h4>Catho</h4><span class="mono">Social Media</span></figcaption></figure>
+                    <figure class="work rv" style="--i:1"><div class="work-img"><img src="assets/portfolio/extra/yamaha.jpg" alt="Yamaha" loading="lazy"></div><figcaption><h4>Yamaha</h4><span class="mono">Social Media</span></figcaption></figure>
+                    <figure class="work rv" style="--i:2"><div class="work-img"><img src="assets/portfolio/extra/comite-olimpico1.jpg" alt="Comitê Olímpico" loading="lazy"></div><figcaption><h4>Comitê Olímpico</h4><span class="mono">Social Media</span></figcaption></figure>
                 </div>
             </div>
         </section>
@@ -526,11 +544,8 @@
                 </div>
                 <p class="clients-label mono rv"><span class="pt">Clientes</span><span class="en">Clients</span></p>
             </div>
-            <div class="marquee" aria-label="Clientes: Anhanguera, Samsung, Vivo, Batavo, Frísia, Castrolanda, Agrobee">
-                <div class="track" aria-hidden="true">
-                    <span>Anhanguera<i>✦</i></span><span>Samsung<i>✦</i></span><span>Vivo<i>✦</i></span><span>Batavo<i>✦</i></span><span>Frísia<i>✦</i></span><span>Castrolanda<i>✦</i></span><span>Agrobee<i>✦</i></span>
-                    <span>Anhanguera<i>✦</i></span><span>Samsung<i>✦</i></span><span>Vivo<i>✦</i></span><span>Batavo<i>✦</i></span><span>Frísia<i>✦</i></span><span>Castrolanda<i>✦</i></span><span>Agrobee<i>✦</i></span>
-                </div>
+            <div class="marquee" aria-label="Clientes">
+                <div class="track"><img src="assets/samsunglogo.png" alt="Samsung"><img src="assets/vivologo.png" alt="Vivo"><img src="assets/agrobeelogo.png" alt="Agrobee"><img src="assets/batavologo.png" alt="Batavo"><img src="assets/castrolandalogo.png" alt="Castrolanda"><img src="assets/frisialogo.png" alt="Frísia"><img src="assets/celenalogo.png" alt="Celena"><img src="assets/propolislogo.png" alt="Própolis"><img src="assets/verdelumelogo.png" alt="Verdelume"><img src="assets/samsunglogo.png" alt="" data-d="Samsung"><img src="assets/vivologo.png" alt="" data-d="Vivo"><img src="assets/agrobeelogo.png" alt="" data-d="Agrobee"><img src="assets/batavologo.png" alt="" data-d="Batavo"><img src="assets/castrolandalogo.png" alt="" data-d="Castrolanda"><img src="assets/frisialogo.png" alt="" data-d="Frísia"><img src="assets/celenalogo.png" alt="" data-d="Celena"><img src="assets/propolislogo.png" alt="" data-d="Própolis"><img src="assets/verdelumelogo.png" alt="" data-d="Verdelume"></div>
             </div>
         </section>
 
