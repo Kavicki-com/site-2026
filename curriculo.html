@@ -595,7 +595,7 @@
         <a href="#top"><span class="pt">Voltar ao topo</span><span class="en">Back to top</span> ↑</a>
     </footer>
 
-    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Projeto"><div class="lb-bar"><span class="mono" id="lbT"></span><button type="button" id="lbX">Fechar ✕</button></div><img id="lbI" alt=""></div>
+    <div class="lb" id="lb" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Projeto"><div class="lb-bar"><span class="mono" id="lbT"></span><button type="button" id="lbX">Fechar ✕</button></div><img id="lbI" alt=""></div>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
     <script>
@@ -689,11 +689,9 @@
             function openLb(el) {
                 lbI.src = el.getAttribute('data-full'); lbI.alt = el.getAttribute('data-title'); lbT.textContent = el.getAttribute('data-title');
                 lb.classList.add('open'); lb.scrollTop = 0; document.body.style.overflow = 'hidden';
-                if (window.__lenis) window.__lenis.stop();
             }
             function closeLb() {
                 lb.classList.remove('open'); document.body.style.overflow = '';
-                if (window.__lenis) window.__lenis.start();
             }
             document.querySelectorAll('.work[data-full]').forEach(function (el) {
                 el.addEventListener('click', function () { openLb(el); });
